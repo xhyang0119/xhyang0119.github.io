@@ -16,7 +16,7 @@
   },
   "site": {
     "tagline": "p-adic groups & ℓ-independence",
-    "updated": "November 2026",
+    "updated": "December 2026",
     "copyright_year": "2026"
   },
   "home": {
@@ -61,6 +61,12 @@
   "notes": {
     "intro": "Expository notes, seminar materials, and talk slides.",
     "items": [
+      {
+        "title": "The Riemann Hypothesis over Finite Fields",
+        "url": "files/talks/riemann-hypothesis-finite-fields-2026-12-10.pdf",
+        "venue": "December 10, 2026 · Group meeting",
+        "description": "Slides prepared with AI from handwritten notes for this group meeting."
+      },
       {
         "title": "Enhanced Langlands parameters of regular principal series",
         "url": "files/talks/enhanced-langlands-parameters-2026-11-05.pdf",
