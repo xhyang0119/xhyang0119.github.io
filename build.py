@@ -279,7 +279,7 @@ def build() -> None:
         details = ' · '.join(text(course, key) for key in ('term', 'role', 'venue') if text(course, key))
         content = f'<h1 class="course-title">{esc(title)}</h1><p class="quiet-note">{esc(details)}</p>'
         handouts = sequence(course, 'notes')
-        content += section('Student notes', handout_list(handouts) if handouts else empty('No notes have been posted yet.'), bordered=True)
+        content += section('Notes', handout_list(handouts) if handouts else empty('No notes have been posted yet.'), bordered=True)
         outputs.append((filename, render(filename, title, content, data, active_page='teaching.html')))
     outputs.append(('404.html', '''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found</title>
