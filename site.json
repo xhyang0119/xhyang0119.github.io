@@ -75,8 +75,27 @@
     ]
   },
   "teaching": {
-    "intro": "Course information and teaching materials will be collected here.",
-    "items": []
+    "intro": "Recitation teaching at Peking University.",
+    "items": [
+      {
+        "title": "Linear Algebra B",
+        "term": "2024 Fall",
+        "role": "Recitation",
+        "venue": "Peking University"
+      },
+      {
+        "title": "Linear Algebra (高等代数) II",
+        "term": "2026 Spring",
+        "role": "Recitation",
+        "venue": "Peking University"
+      },
+      {
+        "title": "Linear Algebra (高等代数) I",
+        "term": "2026 Fall",
+        "role": "Recitation",
+        "venue": "Peking University"
+      }
+    ]
   },
   "cv": {
     "intro": "A brief academic profile. A downloadable curriculum vitae can be linked here when available.",

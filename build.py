@@ -101,6 +101,27 @@ def entries(items: list, *, compact: bool = False) -> str:
     return f'<ul class="entries">{"".join(output)}</ul>'
 
 
+def teaching_table(items: list) -> str:
+    rows = []
+    for item in items:
+        if not isinstance(item, dict) or not text(item, 'title'):
+            raise ValueError('Each teaching entry needs a course title.')
+        title = text(item, 'title')
+        term = text(item, 'term') or text(item, 'year')
+        institution = text(item, 'venue')
+        primary = text(item, 'url')
+        heading = f'<a href="{safe_url(primary)}">{esc(title)}</a>' if primary else esc(title)
+        role = text(item, 'role')
+        role_html = f'<span class="teaching-role">{esc(role)}</span>' if role else ''
+        rows.append(f'<tr><th scope="row">{esc(term)}</th>'
+                    f'<td><span class="teaching-course">{heading}</span>{role_html}</td>'
+                    f'<td class="teaching-institution">{esc(institution)}</td></tr>')
+    return ('<table class="teaching-table" aria-label="Teaching experience">'
+            '<thead><tr><th scope="col">Term</th><th scope="col">Course</th>'
+            '<th scope="col">Institution</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table>')
+
+
 def sidebar(profile: dict) -> str:
     name, photo = text(profile, 'name'), text(profile, 'photo')
     if photo:
@@ -208,7 +229,7 @@ def build() -> None:
     teaching = data['teaching']
     teaching_page = f'<h1>Teaching</h1><p class="intro">{esc(text(teaching, "intro"))}</p>'
     teaching_items = sequence(teaching, 'items')
-    teaching_page += section('Courses', entries(teaching_items) if teaching_items else empty('Teaching information has not been posted here yet.'), bordered=True)
+    teaching_page += section('Courses', teaching_table(teaching_items) if teaching_items else empty('Teaching information has not been posted here yet.'), bordered=True)
 
     cv = data['cv']
     cv_page = f'<h1>Curriculum vitae</h1><p class="intro">{esc(text(cv, "intro"))}</p>'

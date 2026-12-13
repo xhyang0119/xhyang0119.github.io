@@ -101,7 +101,7 @@ https://你的GitHub用户名.github.io/
 
 PDF 请一并放入相应位置。网页链接可以使用 `https://...`；站内文件用相对路径，例如 `files/paper.pdf`，不要写电脑上的绝对路径。给 `links` 增加条目即可添加 arXiv、Slides、Video 等链接。
 
-`notes.items` 和 `teaching.items` 使用相同结构；教学条目还可设置 `role`（例如你真实担任的课程角色）。`cv.sections` 可以增加带标题的经历栏目，每个栏目有 `title` 和 `items`。
+`notes.items` 使用上述条目结构。`teaching.items` 使用 `title`（课程名）、`term`（学期）、`venue`（学校）和 `role`（例如 Recitation），按输入顺序显示为对齐的表格；学期也可沿用 `year` 字段，可选的 `url` 会为课程名添加链接。`cv.sections` 可以增加带标题的经历栏目，每个栏目有 `title` 和 `items`。
 
 ### 修改颜色
 
