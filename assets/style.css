@@ -120,6 +120,13 @@ p { margin: 0 0 17px; }
 .teaching-course { display: block; font-size: 18px; line-height: 1.5; color: var(--accent-dark); word-break: keep-all; }
 .teaching-role { display: block; margin-top: 4px; font-family: var(--sans); font-size: 12px; line-height: 1.7; color: var(--muted); }
 .teaching-table tbody tr:last-child th, .teaching-table tbody tr:last-child td { border-bottom: 0; }
+.course-title { word-break: keep-all; }
+.handout-list { list-style: none; padding: 0; margin: 0; }
+.handout-list li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.handout-list li:first-child { padding-top: 0; }
+.handout-list li:last-child { border-bottom: 0; }
+.handout-list time { font-family: var(--sans); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.handout-list a { justify-self: start; font-size: 17px; }
 .cv-summary { display: grid; grid-template-columns: 100px minmax(0, 1fr); row-gap: 16px; margin: 0; }
 .cv-summary dt { color: var(--muted); font-family: var(--sans); font-size: 12px; padding-top: 4px; }
 .cv-summary dd { margin: 0; font-size: 16px; }
@@ -155,6 +162,7 @@ p { margin: 0 0 17px; }
   .teaching-table tbody th, .teaching-table tbody td { padding-top: 15px; padding-bottom: 15px; }
   .teaching-table tbody th, .teaching-institution { font-size: 12px; }
   .teaching-course { font-size: 17px; }
+  .handout-list li { grid-template-columns: 100px minmax(0, 1fr); gap: 20px; }
   .sidebar { padding-top: 26px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 96px minmax(0,1fr); gap: 0 21px; }
   .profile-visual { grid-row: 1 / span 2; }
   .monogram { aspect-ratio: 1; }

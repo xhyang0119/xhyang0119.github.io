@@ -6,6 +6,8 @@ Edit site.json, run this script, then publish the generated HTML files.
 No Python is used by the deployed website. All personal content is escaped.
 """
 from __future__ import annotations
+from datetime import date
+import hashlib
 import html
 import json
 from pathlib import Path
@@ -122,6 +124,18 @@ def teaching_table(items: list) -> str:
             f'<tbody>{"".join(rows)}</tbody></table>')
 
 
+def handout_list(items: list) -> str:
+    rows = []
+    for item in items:
+        if not isinstance(item, dict) or not text(item, 'title'):
+            raise ValueError('Each handout needs a title.')
+        published = date.fromisoformat(text(item, 'date')).isoformat()
+        url = local_asset(text(item, 'url'), 'Student notes')
+        rows.append(f'<li><time datetime="{published}">{published}</time>'
+                    f'<a href="{url}">{esc(text(item, "title"))}</a></li>')
+    return f'<ul class="handout-list">{"".join(rows)}</ul>'
+
+
 def sidebar(profile: dict) -> str:
     name, photo = text(profile, 'name'), text(profile, 'photo')
     if photo:
@@ -152,16 +166,18 @@ def sidebar(profile: dict) -> str:
             f'<p class="sidebar-role">{esc(text(profile, "role"))}</p>{blocks}</aside>')
 
 
-def render(filename: str, page_title: str, content: str, data: dict) -> str:
+def render(filename: str, page_title: str, content: str, data: dict, *, active_page: str = '') -> str:
     profile, site = data['profile'], data['site']
     name = text(profile, 'name')
     chinese_name = text(profile, 'chinese_name')
     chinese_html = f'<span class="chinese-name" lang="zh-Hans">{esc(chinese_name)}</span>' if chinese_name else ''
-    navigation = ''.join(f'<a href="{url}"' + (' aria-current="page"' if url == filename else '') + f'>{esc(label)}</a>' for url, label in NAV)
+    current_page = active_page or filename
+    navigation = ''.join(f'<a href="{url}"' + (' aria-current="page"' if url == current_page else '') + f'>{esc(label)}</a>' for url, label in NAV)
     title = f'{name} | Mathematics' if filename == 'index.html' else f'{page_title} | {name}'
     description = f'{name} — {text(profile, "role")}, {text(profile, "university")}. {text(site, "tagline")}.'
     updated = text(site, 'updated')
     updated_html = f'<p>Last updated: {esc(updated)}</p>' if updated else ''
+    style_version = hashlib.sha256((ROOT / 'assets/style.css').read_bytes()).hexdigest()[:12]
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -172,7 +188,7 @@ def render(filename: str, page_title: str, content: str, data: dict) -> str:
   <meta name="theme-color" content="#176f73">
   <meta name="color-scheme" content="light">
   <title>{esc(title)}</title>
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v={style_version}">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -251,6 +267,20 @@ def build() -> None:
              ('notes.html', 'Notes & Talks', notes_page), ('teaching.html', 'Teaching', teaching_page), ('cv.html', 'CV', cv_page)]
     # Render and validate every page before writing any files.
     outputs = [(filename, render(filename, title, content, data)) for filename, title, content in pages]
+    filenames = {filename for filename, _, _ in pages} | {'404.html'}
+    for course in sequence(teaching, 'pages'):
+        if not isinstance(course, dict) or not text(course, 'title'):
+            raise ValueError('Each course page needs a title.')
+        filename = text(course, 'filename')
+        if Path(filename).name != filename or not filename.endswith('.html') or filename in filenames:
+            raise ValueError(f'Course page filename must be a unique HTML filename: {filename!r}')
+        filenames.add(filename)
+        title = text(course, 'title')
+        details = ' · '.join(text(course, key) for key in ('term', 'role', 'venue') if text(course, key))
+        content = f'<h1 class="course-title">{esc(title)}</h1><p class="quiet-note">{esc(details)}</p>'
+        handouts = sequence(course, 'notes')
+        content += section('Student notes', handout_list(handouts) if handouts else empty('No notes have been posted yet.'), bordered=True)
+        outputs.append((filename, render(filename, title, content, data, active_page='teaching.html')))
     outputs.append(('404.html', '''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found</title>
 <style>body{font-family:Georgia,serif;color:#293a3b;max-width:620px;margin:12vh auto;padding:24px;line-height:1.8}h1,a{color:#176f73}</style></head>

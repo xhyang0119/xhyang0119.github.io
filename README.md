@@ -53,7 +53,7 @@ https://你的GitHub用户名.github.io/
 
 ### 也可直接编辑 HTML
 
-如果只是临时改一句话，可以直接编辑对应的 HTML 页面，上传后即生效。但下一次运行 `build.py` 会覆盖这些直接修改。因此，长期维护请以 `site.json` 为准。修改样式只需编辑 `assets/style.css`，不必运行生成器。
+如果只是临时改一句话，可以直接编辑对应的 HTML 页面，上传后即生效。但下一次运行 `build.py` 会覆盖这些直接修改。因此，长期维护请以 `site.json` 为准。修改 `assets/style.css` 后也请运行生成器，以更新样式链接的版本号。
 
 ## 5. 常用修改示例
 
@@ -103,6 +103,8 @@ PDF 请一并放入相应位置。网页链接可以使用 `https://...`；站�
 
 `notes.items` 使用上述条目结构。`teaching.items` 使用 `title`（课程名）、`term`（学期）、`venue`（学校）和 `role`（例如 Recitation），按输入顺序显示为对齐的表格；学期也可沿用 `year` 字段，可选的 `url` 会为课程名添加链接。`cv.sections` 可以增加带标题的经历栏目，每个栏目有 `title` 和 `items`。
 
+课程子页面放在 `teaching.pages` 中，填写 `filename`、`title`、`term`、`role`、`venue`，以及 `notes` 列表。每份讲义填写 `date`（YYYY-MM-DD）、`title` 和 `url`；把对应课程条目的 `url` 设为子页面文件名，课程标题即可点击进入。2026 Fall 的学生版 PDF 存放在 `files/teaching/2026-fall/`，日期按各 PDF 生成日期所在周的周四标注。
+
 ### 修改颜色
 
 在 `assets/style.css` 开头修改：
@@ -122,6 +124,7 @@ index.html          首页
 research.html       研究与论文
 notes.html          笔记与报告
 teaching.html       教学
+linear-algebra-i-2026-fall.html  2026 Fall 高等代数 I 学生讲义
 cv.html             简历
 404.html            页面不存在时的提示
 assets/style.css    全站样式

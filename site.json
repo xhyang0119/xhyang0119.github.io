@@ -93,7 +93,30 @@
         "title": "Linear Algebra (高等代数) I",
         "term": "2026 Fall",
         "role": "Recitation",
-        "venue": "Peking University"
+        "venue": "Peking University",
+        "url": "linear-algebra-i-2026-fall.html"
+      }
+    ],
+    "pages": [
+      {
+        "filename": "linear-algebra-i-2026-fall.html",
+        "title": "Linear Algebra (高等代数) I",
+        "term": "2026 Fall",
+        "role": "Recitation",
+        "venue": "Peking University",
+        "notes": [
+          {"date": "2026-09-10", "title": "Week 1", "url": "files/teaching/2026-fall/notes-week-01.pdf"},
+          {"date": "2026-09-17", "title": "Week 2", "url": "files/teaching/2026-fall/notes-week-02.pdf"},
+          {"date": "2026-09-24", "title": "Weeks 3–4", "url": "files/teaching/2026-fall/notes-week-03-04.pdf"},
+          {"date": "2026-10-15", "title": "Week 6", "url": "files/teaching/2026-fall/notes-week-06.pdf"},
+          {"date": "2026-10-22", "title": "Week 7", "url": "files/teaching/2026-fall/notes-week-07.pdf"},
+          {"date": "2026-10-29", "title": "Week 8", "url": "files/teaching/2026-fall/notes-week-08.pdf"},
+          {"date": "2026-11-05", "title": "Week 9", "url": "files/teaching/2026-fall/notes-week-09.pdf"},
+          {"date": "2026-11-12", "title": "Week 10", "url": "files/teaching/2026-fall/notes-week-10.pdf"},
+          {"date": "2026-11-19", "title": "Week 11", "url": "files/teaching/2026-fall/notes-week-11.pdf"},
+          {"date": "2026-12-03", "title": "Weeks 12–13", "url": "files/teaching/2026-fall/notes-week-12-13.pdf"},
+          {"date": "2026-12-10", "title": "Week 14", "url": "files/teaching/2026-fall/notes-week-14.pdf"}
+        ]
       }
     ]
   },
