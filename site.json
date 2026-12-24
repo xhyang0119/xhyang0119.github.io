@@ -115,7 +115,9 @@
           {"date": "2026-11-12", "title": "Week 10", "url": "files/teaching/2026-fall/notes-week-10.pdf"},
           {"date": "2026-11-19", "title": "Week 11", "url": "files/teaching/2026-fall/notes-week-11.pdf"},
           {"date": "2026-12-03", "title": "Weeks 12–13", "url": "files/teaching/2026-fall/notes-week-12-13.pdf"},
-          {"date": "2026-12-10", "title": "Week 14", "url": "files/teaching/2026-fall/notes-week-14.pdf"}
+          {"date": "2026-12-10", "title": "Week 14", "url": "files/teaching/2026-fall/notes-week-14.pdf"},
+          {"date": "2026-12-17", "title": "Week 15", "url": "files/teaching/2026-fall/notes-week-15.pdf"},
+          {"date": "2026-12-24", "title": "Matrix Multiplication and Convolution", "url": "files/teaching/2026-fall/matrix-multiplication-and-convolution.pdf"}
         ]
       }
     ]
